@@ -1070,7 +1070,7 @@ if st.session_state.get("report_bytes") is not None:
 
 st.markdown("### 분석 결과")
 
-tabs = st.tabs(["분류 결과", "판단 근거 (Grad-CAM)", "공정 기인", "불량 분포 · 수율"])
+tabs = st.tabs(["분류 결과", "판단 근거 (Grad-CAM)", "예상 불량 원인", "불량 분포 · 수율"])
 
 # ------------------------------------------------------------------
 # 탭 1: 분류 결과
@@ -1166,7 +1166,7 @@ with tabs[2]:
         pred = M.CLASSES[top]
         p = K.PATTERNS[pred]
         fam = K.family_of(pred)
-        section("공정 기인 분석")
+        section("예상 불량 원인")
         # Keep the cause principle beside the pattern rather than as a separate card.
         principle = (fam["principle"] if pred != "none" else
                      "특정 공간 패턴이 확인되지 않아 발생 원리나 공정 원인을 특정하기 어렵습니다.")
